@@ -2,12 +2,11 @@ import React from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { Clock, MessageSquare, ChevronRight, BookmarkCheck, Newspaper } from "lucide-react";
+import { Clock, ChevronRight, BookmarkCheck, Newspaper } from "lucide-react";
 import { NEWS_ARTICLES, getArticleBySlug } from "@/data/news";
-import { TopicPills } from "@/components/TopicPills";
 import { NewsImage } from "@/components/NewsImage";
 import { NewsCard } from "@/components/NewsCard";
-import { ShareBar, CommentSection } from "@/components/ArticleInteractions";
+import { ShareBar, ReactionSection } from "@/components/ArticleInteractions";
 
 export async function generateStaticParams() {
   return NEWS_ARTICLES.map((article) => ({ slug: article.slug }));
@@ -53,9 +52,7 @@ export default async function ArticleDetailPage({
 
   return (
     <>
-      <TopicPills />
-
-      <div className="pg-container pt-2 pb-14">
+      <div className="pg-container pt-5 pb-14">
         {/* Exact SonDakika 1060px detail split: 740px main + 20px gap + 300px sidebar */}
         <div className="flex flex-col lg:flex-row gap-5 items-start">
           {/* MAIN ARTICLE COLUMN (740px) */}
@@ -130,13 +127,6 @@ export default async function ArticleDetailPage({
                   {article.date} · {article.time}
                 </time>
                 <span className="text-[#888]">Okuma süresi: {article.readTime}</span>
-                <a
-                  href="#cmt-box"
-                  className="inline-flex items-center gap-1.5 font-semibold text-[#272727] hover:text-[#0078B8] transition-colors"
-                >
-                  <MessageSquare className="w-4 h-4 text-[#0078B8]" />
-                  Yorum Yap
-                </a>
               </div>
 
               <ShareBar title={article.title} />
@@ -199,8 +189,8 @@ export default async function ArticleDetailPage({
               </div>
             </div>
 
-            {/* Interactive Comments Box */}
-            <CommentSection />
+            {/* Emoji Reactions */}
+            <ReactionSection />
 
             {/* Bottom "İlginizi Çekebilir" Related Grid */}
             <section className="mt-10 pt-7 border-t border-[#E6E6E6]" aria-label="İlginizi Çekebilir">

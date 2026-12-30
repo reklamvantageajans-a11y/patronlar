@@ -54,7 +54,6 @@ export const BRAND = {
 
 // Primary top bar navigation (mirrors SonDakika.com's 7 bold uppercase primary links)
 export const PRIMARY_NAV: NavItem[] = [
-  { label: "SON DAKİKA", slug: "son-dakika", href: "/kategori/son-dakika" },
   { label: "GÜNCEL", slug: "guncel", href: "/kategori/guncel" },
   { label: "EKONOMİ", slug: "ekonomi", href: "/kategori/ekonomi" },
   { label: "FİNANS", slug: "finans", href: "/kategori/finans" },
@@ -191,7 +190,7 @@ export const MARKET_DATA: MarketItem[] = [
   },
   {
     id: "altin",
-    name: "Altın",
+    name: "Gram Altın",
     value: "2.984",
     change: "%0,45",
     direction: "up",
@@ -202,12 +201,5 @@ export const MARKET_DATA: MarketItem[] = [
     value: "10.142",
     change: "%1,24",
     direction: "up",
-  },
-  {
-    id: "bitcoin",
-    name: "Bitcoin",
-    value: "94.250",
-    change: "%0,68",
-    direction: "down",
   },
 ];

@@ -773,3 +773,34 @@ export function getHourlyGroups(): { hour: string; articles: NewsArticle[] }[] {
     }))
     .filter((g) => g.articles.length > 0);
 }
+
+export interface CategoryGroup {
+  slug: string;
+  name: string;
+  articles: NewsArticle[];
+}
+
+export function getCategoryGroups(): CategoryGroup[] {
+  const order: { slug: string; name: string }[] = [
+    { slug: "is-dunyasi", name: "İş Dünyası" },
+    { slug: "ekonomi", name: "Ekonomi" },
+    { slug: "finans", name: "Finans" },
+    { slug: "sirketler", name: "Şirketler" },
+    { slug: "teknoloji", name: "Teknoloji" },
+    { slug: "emlak", name: "Emlak" },
+    { slug: "enerji", name: "Enerji" },
+    { slug: "guncel", name: "Güncel" },
+    { slug: "moda-tekstil", name: "Moda - Tekstil" },
+    { slug: "turizm", name: "Turizm" },
+    { slug: "gida-tarim", name: "Gıda - Tarım" },
+    { slug: "cevre", name: "Çevre" },
+  ];
+
+  return order
+    .map((cat) => ({
+      slug: cat.slug,
+      name: cat.name,
+      articles: NEWS_ARTICLES.filter((a) => a.categorySlug === cat.slug),
+    }))
+    .filter((g) => g.articles.length > 0);
+}

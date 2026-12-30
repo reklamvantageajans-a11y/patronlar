@@ -3,7 +3,7 @@
 import React, { useState, useEffect, FormEvent } from "react";
 import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
-import { Search, LogIn, Menu, X, ChevronRight, User, Lock } from "lucide-react";
+import { Search, Menu, X, ChevronRight } from "lucide-react";
 import { BRAND, PRIMARY_NAV, SECONDARY_NAV } from "@/data/brand";
 import { BrandLogo } from "./BrandLogo";
 
@@ -13,21 +13,17 @@ export function Header() {
   const [query, setQuery] = useState("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
-  const [loginModalOpen, setLoginModalOpen] = useState(false);
-  const [loginEmail, setLoginEmail] = useState("");
-  const [loginSubmitted, setLoginSubmitted] = useState(false);
 
   useEffect(() => {
-    if (!loginModalOpen && !mobileMenuOpen) return;
+    if (!mobileMenuOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        setLoginModalOpen(false);
         setMobileMenuOpen(false);
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [loginModalOpen, mobileMenuOpen]);
+  }, [mobileMenuOpen]);
 
   const handleSearchSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -41,28 +37,12 @@ export function Header() {
     router.push(`/arama?q=${encodeURIComponent(trimmed)}`);
   };
 
-  const handleLoginSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    if (!loginEmail.trim()) return;
-    setLoginSubmitted(true);
-    setTimeout(() => {
-      setLoginSubmitted(false);
-      setLoginModalOpen(false);
-      setLoginEmail("");
-    }, 1500);
-  };
-
   return (
     <>
       <header className="fixed top-0 left-0 right-0 z-50 w-full shadow-[0_2px_10px_rgba(0,0,0,0.14)]">
         {/* Desktop Primary Brand Bar (mirrors SonDakika 70px vivid top bar with Patronlar Gündemi corporate blue) */}
         <div className="hidden lg:block bg-gradient-to-r from-[#00629B] via-[#0078B8] to-[#0083C9] h-[70px]">
-          <div className="pg-container relative h-full flex items-end pb-[12px]">
-            {/* Top-right micro slogan (exact SonDakika #slogan placement) */}
-            <div className="absolute top-[7px] right-0 text-[11px] font-normal text-white/90 tracking-[0.01em] select-none">
-              {BRAND.headerMicroSlogan}
-            </div>
-
+          <div className="pg-container relative h-full flex items-center">
             {/* Logo */}
             <Link
               href="/"
@@ -72,7 +52,7 @@ export function Header() {
               <BrandLogo size="md" />
             </Link>
 
-            {/* Primary Nav (7 bold uppercase categories) */}
+            {/* Primary Nav */}
             <nav aria-label="Ana Kategoriler" className="flex-1 px-2">
               <ul className="flex items-center justify-evenly gap-2">
                 {PRIMARY_NAV.map((item) => {
@@ -95,7 +75,7 @@ export function Header() {
               </ul>
             </nav>
 
-            {/* Right Controls: Search Pill + Üye Girişi Pill (mirrors SonDakika right cluster) */}
+            {/* Right Controls: Search Pill + Reklam ve İşbirliği Pill Button */}
             <div className="shrink-0 flex items-center gap-2 ml-1.5">
               <form
                 onSubmit={handleSearchSubmit}
@@ -119,42 +99,13 @@ export function Header() {
                 </button>
               </form>
 
-              <button
-                type="button"
-                onClick={() => setLoginModalOpen(true)}
-                className="inline-flex items-center gap-1.5 h-[28px] px-3 rounded-[20px] border-[1.5px] border-white/60 text-white text-[11.5px] font-semibold hover:bg-white hover:text-[#0078B8] transition-colors cursor-pointer whitespace-nowrap"
+              <Link
+                href="/reklam-ve-isbirligi"
+                className="inline-flex items-center h-[28px] px-3.5 rounded-[20px] border-[1.5px] border-white/75 bg-white/10 text-white text-[11.5px] font-semibold hover:bg-white hover:text-[#0078B8] transition-colors whitespace-nowrap"
               >
-                <span>Üye Girişi</span>
-                <LogIn className="w-[13px] h-[13px]" />
-              </button>
+                <span>Reklam ve İşbirliği</span>
+              </Link>
             </div>
-          </div>
-        </div>
-
-        {/* Desktop Secondary Black Sub-Nav Bar (exact SonDakika .header-alt 36px black strip) */}
-        <div className="hidden lg:block bg-[#000000] h-[36px] border-b border-white/10">
-          <div className="pg-container h-full">
-            <nav aria-label="Alt Kategoriler" className="h-full">
-              <ul className="h-full flex items-center justify-between px-3">
-                {SECONDARY_NAV.map((item) => {
-                  const isActive = pathname === item.href;
-                  return (
-                    <li key={item.slug}>
-                      <Link
-                        href={item.href}
-                        className={`text-[13.5px] font-semibold whitespace-nowrap transition-colors ${
-                          isActive
-                            ? "text-[#4DC0FF]"
-                            : "text-white/95 hover:text-[#4DC0FF]"
-                        }`}
-                      >
-                        {item.label}
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            </nav>
           </div>
         </div>
 
@@ -207,20 +158,6 @@ export function Header() {
           </div>
         )}
 
-        {/* Mobile Horizontal Quick-Category Strip */}
-        <div className="lg:hidden bg-[#000000] h-[34px] border-t border-white/10">
-          <div className="h-full flex items-center gap-4 overflow-x-auto no-scrollbar px-4">
-            {PRIMARY_NAV.map((item) => (
-              <Link
-                key={item.slug}
-                href={item.href}
-                className="text-[12.5px] font-semibold text-white whitespace-nowrap hover:text-[#4DC0FF]"
-              >
-                {item.label}
-              </Link>
-            ))}
-          </div>
-        </div>
       </header>
 
       {/* Mobile Slide-Out Drawer */}
@@ -244,17 +181,13 @@ export function Header() {
             </div>
 
             <div className="p-4 border-b border-white/10">
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  setLoginModalOpen(true);
-                }}
-                className="w-full py-2.5 px-4 rounded bg-[#0078B8] hover:bg-[#00669E] text-white text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer"
+              <Link
+                href="/reklam-ve-isbirligi"
+                onClick={() => setMobileMenuOpen(false)}
+                className="w-full py-2.5 px-4 rounded bg-[#0078B8] hover:bg-[#00669E] text-white text-sm font-semibold flex items-center justify-center"
               >
-                <LogIn className="w-4 h-4" />
-                Üye Girişi / Bülten
-              </button>
+                Reklam ve İşbirliği
+              </Link>
             </div>
 
             <div className="px-4 py-3">
@@ -309,90 +242,6 @@ export function Header() {
               </div>
             </div>
           </aside>
-        </div>
-      )}
-
-      {/* Üye Girişi Modal */}
-      {loginModalOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Üye Girişi"
-          className="fixed inset-0 z-[70] flex items-center justify-center p-4"
-        >
-          <div
-            className="fixed inset-0 bg-black/60 backdrop-blur-[2px]"
-            onClick={() => setLoginModalOpen(false)}
-          />
-          <div className="relative bg-white rounded-lg shadow-2xl w-full max-w-[400px] overflow-hidden z-10">
-            <div className="bg-gradient-to-r from-[#00629B] to-[#0078B8] px-5 py-4 flex items-center justify-between">
-              <BrandLogo size="sm" />
-              <button
-                type="button"
-                onClick={() => setLoginModalOpen(false)}
-                aria-label="Kapat"
-                className="text-white/80 hover:text-white cursor-pointer"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-            <div className="p-6">
-              <h2 className="text-lg font-bold text-[#1f2328] mb-1">Üye Girişi</h2>
-              <p className="text-xs text-[#595959] mb-4">
-                Yorum yazmak, günlük iş dünyası bültenine abone olmak ve favori haberlerinizi kaydetmek için giriş yapın.
-              </p>
-
-              {loginSubmitted ? (
-                <div className="py-6 text-center">
-                  <div className="w-11 h-11 rounded-full bg-[#E6F4EC] text-[#006633] mx-auto flex items-center justify-center font-bold text-lg mb-2">
-                    ✓
-                  </div>
-                  <p className="text-sm font-semibold text-[#1f2328]">
-                    Hoş geldiniz! Giriş işleminiz alındı.
-                  </p>
-                </div>
-              ) : (
-                <form onSubmit={handleLoginSubmit} className="space-y-3.5">
-                  <div>
-                    <label className="block text-xs font-semibold text-[#333] mb-1">
-                      E-posta Adresi
-                    </label>
-                    <div className="relative">
-                      <User className="w-4 h-4 text-[#888] absolute left-3 top-1/2 -translate-y-1/2" />
-                      <input
-                        type="email"
-                        required
-                        value={loginEmail}
-                        onChange={(e) => setLoginEmail(e.target.value)}
-                        placeholder="ornek@sirketiniz.com"
-                        className="w-full h-10 pl-9 pr-3 rounded border border-[#D8D8D8] text-sm focus:border-[#0078B8] outline-none"
-                      />
-                    </div>
-                  </div>
-                  <div>
-                    <label className="block text-xs font-semibold text-[#333] mb-1">
-                      Şifre
-                    </label>
-                    <div className="relative">
-                      <Lock className="w-4 h-4 text-[#888] absolute left-3 top-1/2 -translate-y-1/2" />
-                      <input
-                        type="password"
-                        required
-                        placeholder="••••••••"
-                        className="w-full h-10 pl-9 pr-3 rounded border border-[#D8D8D8] text-sm focus:border-[#0078B8] outline-none"
-                      />
-                    </div>
-                  </div>
-                  <button
-                    type="submit"
-                    className="w-full h-10 rounded bg-[#0078B8] hover:bg-[#005F96] text-white text-sm font-semibold transition-colors cursor-pointer"
-                  >
-                    Giriş Yap
-                  </button>
-                </form>
-              )}
-            </div>
-          </div>
         </div>
       )}
     </>

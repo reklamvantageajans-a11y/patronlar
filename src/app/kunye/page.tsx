@@ -2,7 +2,6 @@ import React from "react";
 import type { Metadata } from "next";
 import { Building2, UserCheck, MapPin, Mail, Phone, Server, Newspaper } from "lucide-react";
 import { BRAND } from "@/data/brand";
-import { TopicPills } from "@/components/TopicPills";
 
 export const metadata: Metadata = {
   title: "Künye",
@@ -26,8 +25,7 @@ export default function KunyePage() {
 
   return (
     <>
-      <TopicPills />
-      <div className="pg-container pt-2 pb-14 space-y-6">
+      <div className="pg-container pt-5 pb-14 space-y-6">
         <div className="w-full h-[48px] bg-[#EEEEEE] border-l-[5px] border-[#0078B8] flex items-center px-4">
           <h1
             className="text-[24px] sm:text-[28px] font-bold text-[#1f2328]"

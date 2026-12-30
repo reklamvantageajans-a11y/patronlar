@@ -4,7 +4,6 @@ import type { Metadata } from "next";
 import { ChevronRight } from "lucide-react";
 import { ALL_CATEGORIES } from "@/data/brand";
 import { NEWS_ARTICLES, getArticlesByCategory } from "@/data/news";
-import { TopicPills } from "@/components/TopicPills";
 import { NewsCard } from "@/components/NewsCard";
 
 export async function generateStaticParams() {
@@ -48,9 +47,7 @@ export default async function CategoryPage({
 
   return (
     <>
-      <TopicPills />
-
-      <div className="pg-container pt-2 pb-14 space-y-8">
+      <div className="pg-container pt-5 pb-14 space-y-8">
         {/* Breadcrumb */}
         <nav
           aria-label="Sayfa Yolu"

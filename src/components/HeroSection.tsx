@@ -8,12 +8,14 @@ import { MARKET_DATA } from "@/data/brand";
 import { NewsImage } from "./NewsImage";
 
 interface HeroSectionProps {
+  topArticles: NewsArticle[];
   sliderArticles: NewsArticle[];
   sideArticles: NewsArticle[];
   liveStreamArticles: NewsArticle[];
 }
 
 export function HeroSection({
+  topArticles,
   sliderArticles,
   sideArticles,
   liveStreamArticles,
@@ -41,7 +43,31 @@ export function HeroSection({
   if (!activeSlide) return null;
 
   return (
-    <section className="pg-container pt-1 pb-6" aria-label="Manşetler ve Piyasalar">
+    <section className="pg-container pt-4 pb-6" aria-label="Manşetler ve Piyasalar">
+      {/* Top 4-Card News Strip above Main Manşet (hidden on mobile) */}
+      {topArticles.length > 0 && (
+        <div className="hidden lg:grid lg:grid-cols-4 gap-5 mb-5">
+          {topArticles.map((article) => (
+            <Link
+              key={article.id}
+              href={`/haber/${article.slug}`}
+              className="group block"
+            >
+              <div className="w-full aspect-[16/10] overflow-hidden rounded-[2px] bg-[#E5E7EB] mb-2">
+                <NewsImage
+                  src={article.image}
+                  alt={article.title}
+                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                />
+              </div>
+              <h2 className="text-[13.5px] sm:text-[14.5px] font-bold leading-[1.35] text-[#1f2328] line-clamp-3 group-hover:text-[#0078B8] transition-colors">
+                {article.title}
+              </h2>
+            </Link>
+          ))}
+        </div>
+      )}
+
       {/* SonDakika exact 1060px grid: 740px left + 20px gap + 300px right */}
       <div className="flex flex-col lg:flex-row gap-5 items-stretch">
         {/* LEFT COLUMN (740px on desktop): Main Manşet Slider + 5-Col Finance Bar */}
@@ -65,30 +91,6 @@ export function HeroSection({
                   className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.02]"
                 />
 
-                {/* Top-Left Time Badge + Breaking / Category Badge (exact SonDakika .Mansettime) */}
-                <div className="absolute top-3 left-3 flex items-center gap-2 z-10">
-                  <span className="inline-flex items-center gap-1.5 px-2.5 h-[30px] rounded-[3px] bg-black/75 text-white text-[13.5px] font-semibold backdrop-blur-[2px]">
-                    <Clock className="w-[14px] h-[14px] text-[#FFAA2B]" />
-                    <span>{activeSlide.time}</span>
-                  </span>
-
-                  {activeSlide.isBreaking ? (
-                    <span
-                      className="inline-flex items-center gap-1.5 px-3 h-[30px] rounded-[3px] text-white text-[12px] font-extrabold tracking-wide uppercase border-b-2 border-[#FB0D1B] shadow"
-                      style={{
-                        background: "linear-gradient(180deg, #CC0700 0%, #7A0105 100%)",
-                      }}
-                    >
-                      <span className="w-1.5 h-1.5 rounded-full bg-white animate-live-dot" />
-                      SON DAKİKA
-                    </span>
-                  ) : (
-                    <span className="inline-flex items-center px-2.5 h-[30px] rounded-[3px] bg-[#0078B8]/90 text-white text-[11.5px] font-bold tracking-wide uppercase">
-                      {activeSlide.category}
-                    </span>
-                  )}
-                </div>
-
                 {/* Bottom Gradient & Headline Overlay (exact SonDakika .new3blur-background) */}
                 <div
                   className="absolute inset-x-0 bottom-0 pt-24 pb-5 px-5 sm:px-6 flex flex-col justify-end"
@@ -103,9 +105,6 @@ export function HeroSection({
                   >
                     {activeSlide.title}
                   </h1>
-                  <p className="hidden sm:block mt-1.5 text-white/80 text-[13.5px] leading-[1.45] line-clamp-1">
-                    {activeSlide.spot}
-                  </p>
                 </div>
               </Link>
 
@@ -128,11 +127,11 @@ export function HeroSection({
               </button>
             </div>
 
-            {/* Iconic SonDakika Numbered Pagination Strip (Desktop: 1..15 with active bottom border) */}
+            {/* Dot Pagination Strip */}
             <div
-              className="hidden sm:flex items-center bg-[#F9F9F9] h-[36px] border-t border-[#E6E6E6]"
+              className="flex items-center justify-center gap-3 bg-[#F9F9F9] h-[42px] border-t border-[#E6E6E6] px-3"
               role="tablist"
-              aria-label="Manşet Numaraları"
+              aria-label="Manşet Sayfaları"
             >
               {sliderArticles.map((slide, idx) => {
                 const isActive = idx === activeIndex;
@@ -145,78 +144,59 @@ export function HeroSection({
                     aria-label={`Manşet ${idx + 1}: ${slide.title}`}
                     onMouseEnter={() => setActiveIndex(idx)}
                     onClick={() => setActiveIndex(idx)}
-                    className={`flex-1 h-full flex items-center justify-center text-[14.5px] transition-colors border-b-[3px] cursor-pointer ${
+                    className={`rounded-full shrink-0 transition-all duration-200 cursor-pointer ${
                       isActive
-                        ? "font-bold text-[#0078B8] border-[#0078B8] bg-white"
-                        : "font-normal text-[#222222] border-[#D1D1D1] hover:text-[#0078B8] hover:bg-white/70"
+                        ? "w-[14px] h-[14px] bg-[#0078B8] ring-2 ring-[#0078B8]/25"
+                        : "w-[11px] h-[11px] bg-[#C7CDD4] hover:bg-[#0078B8]/60"
                     }`}
-                  >
-                    {idx + 1}
-                  </button>
+                  />
                 );
               })}
             </div>
-
-            {/* Mobile Dot Strip (mirrors SonDakika <= 767px black bar with dots) */}
-            <div className="sm:hidden flex items-center justify-center gap-1.5 bg-[#000000] py-2.5 px-3">
-              {sliderArticles.map((slide, idx) => (
-                <button
-                  key={slide.id}
-                  type="button"
-                  aria-label={`Manşet ${idx + 1}`}
-                  onClick={() => setActiveIndex(idx)}
-                  className={`h-[8px] rounded-full transition-all cursor-pointer ${
-                    idx === activeIndex
-                      ? "w-[18px] bg-[#0088D1]"
-                      : "w-[8px] bg-white/45"
-                  }`}
-                />
-              ))}
-            </div>
           </div>
 
-          {/* 5-Column Finance / Currency Ticker Strip (exact SonDakika .doviz-row) */}
-          <div className="w-full bg-[#F9F9F9] rounded-[4px] border border-[#ECEEEF] py-3.5 px-1">
-            <div className="grid grid-cols-2 sm:grid-cols-5">
+          {/* 4-Column Finance / Currency Ticker Strip (fixed 4 columns on mobile & desktop) */}
+          <div className="w-full bg-[#F9F9F9] rounded-[4px] border border-[#ECEEEF] py-2.5 sm:py-3.5 px-1">
+            <div className="grid grid-cols-4">
               {MARKET_DATA.map((item, idx) => {
                 const isUp = item.direction === "up";
                 return (
                   <Link
                     key={item.id}
                     href="/kategori/finans"
-                    className={`group flex flex-col px-3.5 py-1.5 transition-colors hover:bg-white/80 rounded ${
+                    className={`group flex flex-col px-1.5 sm:px-3.5 py-1 sm:py-1.5 transition-colors hover:bg-white/80 rounded min-w-0 ${
                       idx < MARKET_DATA.length - 1
-                        ? "sm:border-r sm:border-[#E6F0FA]"
+                        ? "border-r border-[#E6F0FA]"
                         : ""
-                    } ${idx === MARKET_DATA.length - 1 ? "col-span-2 sm:col-span-1" : ""}`}
+                    }`}
                   >
-                    <span className="text-[14px] font-medium text-[#333333] mb-1.5 group-hover:text-[#0078B8] transition-colors">
+                    <span className="text-[11px] sm:text-[14px] font-medium text-[#333333] mb-1 sm:mb-1.5 truncate group-hover:text-[#0078B8] transition-colors">
                       {item.name}
                     </span>
-                    <div className="flex items-center gap-2.5">
+                    <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
                       <span
-                        className={`w-[36px] h-[36px] rounded-[6px] flex items-center justify-center shrink-0 ${
+                        className={`w-[22px] h-[22px] sm:w-[36px] sm:h-[36px] rounded-[4px] sm:rounded-[6px] flex items-center justify-center shrink-0 ${
                           isUp
                             ? "bg-[#E6F4EC] text-[#006633]"
                             : "bg-[#FDECEC] text-[#B30000]"
                         }`}
                       >
                         {isUp ? (
-                          <ArrowUp className="w-[18px] h-[18px]" strokeWidth={2.5} />
+                          <ArrowUp className="w-3 h-3 sm:w-[18px] sm:h-[18px]" strokeWidth={2.5} />
                         ) : (
-                          <ArrowDown className="w-[18px] h-[18px]" strokeWidth={2.5} />
+                          <ArrowDown className="w-3 h-3 sm:w-[18px] sm:h-[18px]" strokeWidth={2.5} />
                         )}
                       </span>
                       <div className="leading-tight min-w-0">
                         <div
-                          className={`text-[16.5px] font-bold tracking-[-0.02em] ${
+                          className={`text-[12px] sm:text-[16.5px] font-bold tracking-[-0.02em] truncate ${
                             isUp ? "text-[#006633]" : "text-[#B30000]"
                           }`}
                         >
                           {item.value}
                         </div>
                         <div
-                          className={`text-[12.5px] font-medium mt-0.5 ${
+                          className={`text-[10px] sm:text-[12.5px] font-medium mt-0.5 truncate ${
                             isUp ? "text-[#006633]/85" : "text-[#B30000]/85"
                           }`}
                         >

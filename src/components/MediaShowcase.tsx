@@ -36,7 +36,7 @@ export function MediaShowcase({ videoArticles, photoArticles }: MediaShowcasePro
               }`}
             >
               <Play className="w-3.5 h-3.5 fill-current" />
-              VİDEO GALERİ
+              PATRONLAR GÜNDEMİ TV
             </button>
             <button
               type="button"
