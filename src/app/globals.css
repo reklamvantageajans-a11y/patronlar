@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+:root {
+  --pg-blue: #0078b8;
+  --pg-blue-dark: #005f96;
+  --pg-blue-bright: #0088d1;
+  --pg-red: #cc0700;
+  --pg-red-dark: #8f0209;
+  --pg-black: #000000;
+  --pg-surface: #ffffff;
+  --pg-surface-muted: #f9f9f9;
+  --pg-card-bg: #eeeeee;
+  --pg-border: #e6e6e6;
+  --pg-divider-blue: #e6f0fa;
+  --pg-text: #1f2328;
+  --pg-text-muted: #595959;
+  --pg-up: #006633;
+  --pg-down: #b30000;
+}
+
+@theme inline {
+  --color-background: var(--pg-surface);
+  --color-foreground: var(--pg-text);
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-heading: var(--font-montserrat), var(--font-inter), -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #ffffff;
+  color: #1f2328;
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Exact SonDakika.com 1060px centered editorial container */
+.pg-container {
+  width: 100%;
+  max-width: 1060px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (max-width: 1104px) {
+  .pg-container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+/* Hide scrollbars cleanly for horizontal pills and mobile tabs */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes pulseLive {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+}
+
+.animate-live-dot {
+  animation: pulseLive 1.6s ease-in-out infinite;
+}
